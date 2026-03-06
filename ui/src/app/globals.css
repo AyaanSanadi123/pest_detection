@@ -124,3 +124,98 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Dashboard polish */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+.glass-card {
+  background: linear-gradient(135deg, oklch(1 0 0 / 0.85) 0%, oklch(0.99 0.005 264 / 0.9) 100%);
+  backdrop-filter: blur(12px);
+}
+.dark .glass-card {
+  background: linear-gradient(135deg, oklch(0.18 0.02 264 / 0.9) 0%, oklch(0.14 0.01 264 / 0.95) 100%);
+}
+.gradient-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.75 0.15 250 / 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, oklch(0.7 0.12 180 / 0.08), transparent),
+    radial-gradient(ellipse 50% 30% at 0% 50%, oklch(0.8 0.1 40 / 0.06), transparent);
+}
+.dark .gradient-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.4 0.12 250 / 0.2), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, oklch(0.35 0.1 180 / 0.12), transparent);
+}
+
+/* Subtle neon/glow accents (no layout changes) */
+.glow-surface {
+  position: relative;
+  overflow: hidden;
+}
+.glow-surface::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background:
+    radial-gradient(600px circle at 30% -10%, rgba(99, 102, 241, 0.20), transparent 55%),
+    radial-gradient(520px circle at 110% 20%, rgba(34, 197, 94, 0.14), transparent 55%),
+    radial-gradient(520px circle at -10% 120%, rgba(245, 158, 11, 0.10), transparent 55%);
+  opacity: 0.9;
+  pointer-events: none;
+  filter: blur(12px);
+}
+.glow-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.40), rgba(255,255,255,0.00) 35%);
+  opacity: 0.6;
+}
+.dark .glow-surface::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.06), rgba(255,255,255,0.00) 40%);
+  opacity: 1;
+}
+
+.glow-card {
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.12),
+    0 18px 45px rgba(2, 6, 23, 0.10);
+}
+.glow-card:hover {
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.22),
+    0 22px 60px rgba(2, 6, 23, 0.14),
+    0 0 34px rgba(99, 102, 241, 0.10);
+}
+.dark .glow-card {
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.20),
+    0 22px 70px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(99, 102, 241, 0.10);
+}
+.dark .glow-card:hover {
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.34),
+    0 28px 90px rgba(0, 0, 0, 0.65),
+    0 0 52px rgba(99, 102, 241, 0.16);
+}
+
+.glow-pill {
+  box-shadow: 0 0 18px rgba(99, 102, 241, 0.10);
+}
+.dark .glow-pill {
+  box-shadow: 0 0 26px rgba(99, 102, 241, 0.16);
+}

@@ -1,0 +1,32 @@
+{
+  "datasetName": "test_small",
+  "overallAccuracy": 0.8,
+  "totalSamples": 5,
+  "perClass": [
+    {
+      "className": "Weevil_A",
+      "correct": 1,
+      "total": 1,
+      "accuracy": 1.0
+    },
+    {
+      "className": "Background",
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    {
+      "className": "Mealworm_L",
+      "correct": 1,
+      "total": 1,
+      "accuracy": 1.0
+    },
+    {
+      "className": "Flour_Beetle",
+      "correct": 1,
+      "total": 1,
+      "accuracy": 1.0
+    }
+  ],
+  "runAt": "2026-03-06T23:33:37Z"
+}
